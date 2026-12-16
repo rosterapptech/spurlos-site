@@ -2,6 +2,7 @@
 import Mark from './Mark.astro';
 import { t, type Lang } from '../i18n/ui';
 import { formatsPath } from '../i18n/formatsPath';
+import { exifPath } from '../i18n/exifPath';
 
 interface Props {
   lang?: Lang;
@@ -36,6 +37,7 @@ const year = new Date().getFullYear();
         <a href={`${base}/appinfo/impressum/`}>{tr('footer.impressum')}</a>
         <a href={`${base}/appinfo/agb/`}>{tr('footer.app.agb')}</a>
         <a href={`${base}/appinfo/datenschutzrichtlinie/`}>{tr('footer.app.privacy')}</a>
+        <a href={exifPath(lang)}>{tr('nav.exif')}</a>
         <a href={formatsPath(lang)}>{tr('footer.formats')}</a>
       </nav>
 

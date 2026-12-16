@@ -42,6 +42,14 @@ export const legalUpdated = {
   en: '5 August 2026',
 } as const;
 
+// Die Datenschutzerklaerung der Website hat ein eigenes Datum: sie aendert sich
+// mit der Website, AGB und App-Datenschutz tun das nicht.
+export const websitePrivacyUpdated = {
+  iso: '2026-12-16',
+  de: '16. Dezember 2026',
+  en: '16 December 2026',
+} as const;
+
 // Technische Merkmale der Website – dieses Objekt aendern, wenn Dienste dazu-
 // kommen oder wegfallen. Die Datenschutzseite rendert ihre Abschnitte anhand
 // dieser Werte, statt den Text in jeder Sprachdatei zu suchen.

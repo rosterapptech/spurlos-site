@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import type { Lang } from '../i18n/ui';
-import { contact, websiteFeatures, legalUpdated } from '../config/site';
+import { contact, websiteFeatures, websitePrivacyUpdated } from '../config/site';
 
 // Datenschutzerklaerung der WEBSITE (nicht der App – die liegt unter
 // /appinfo/datenschutzrichtlinie/). Welche Abschnitte erscheinen, steuert
@@ -14,7 +14,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const de = lang === 'de';
-const stand = de ? legalUpdated.de : legalUpdated.en;
+const stand = de ? websitePrivacyUpdated.de : websitePrivacyUpdated.en;
 
 const meta = {
   de: {
@@ -148,6 +148,24 @@ const appPrivacyHref = de ? '/appinfo/datenschutzrichtlinie/' : '/en/appinfo/dat
         </>
       )
     }
+
+    <h2>{de ? 'EXIF-Checker' : 'EXIF viewer'}</h2>
+    <p>
+      {
+        de
+          ? 'Fotos, die du im EXIF-Checker auswählst, werden ausschließlich lokal in deinem Browser verarbeitet. Weder das Foto noch die ausgelesenen Metadaten werden an uns oder Dritte übertragen oder gespeichert. Klickst du auf „Auf Karte öffnen“, ruft dein Browser openstreetmap.org auf und übergibt dabei die Koordinaten des Fotos sowie technisch bedingt deine IP-Adresse. Ohne diesen Klick findet keine Übertragung statt.'
+          : 'Photos you choose in the EXIF viewer are processed exclusively in your browser. Neither the photo nor the metadata read from it is transmitted to us or third parties, or stored. If you click “Open on map”, your browser opens openstreetmap.org and passes on the coordinates of the photo and, for technical reasons, your IP address. Nothing is transmitted without that click.'
+      }
+    </p>
+
+    <h2>{de ? 'App-Hinweis auf dem iPhone' : 'App notice on iPhone'}</h2>
+    <p>
+      {
+        de
+          ? 'Schließt du den App-Hinweis am unteren Bildschirmrand, merkt sich dein Browser das im Sitzungsspeicher (sessionStorage), bis du den Tab schließt. Der Eintrag enthält keine personenbezogenen Daten und wird nicht übertragen. Links zum App Store enthalten eine Kennung der Seite, auf der du geklickt hast. Wir sehen dazu nur zusammengefasste Zahlen von Apple.'
+          : 'If you close the app notice at the bottom of the screen, your browser remembers this in session storage until you close the tab. The entry contains no personal data and is not transmitted. Links to the App Store contain a label for the place you clicked. We only see aggregated figures from Apple for it.'
+      }
+    </p>
 
     <h2>{de ? 'Die App Spurlos' : 'The Spurlos app'}</h2>
     <p>

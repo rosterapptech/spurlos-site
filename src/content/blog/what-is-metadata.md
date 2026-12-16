@@ -2,6 +2,7 @@
 title: 'What is metadata? EXIF, IPTC and XMP explained'
 description: 'Metadata is the invisible label on your files: capture location, camera model, author name. What exactly is in there, who can read it — and when it becomes a problem.'
 pubDate: '2026-07-22'
+updatedDate: '2026-12-16'
 lang: 'en'
 translationKey: 'was-sind-metadaten'
 tags: ['metadata', 'exif', 'basics', 'privacy']
@@ -57,6 +58,8 @@ Uploading to large social networks removes some of this. Do not rely on it: send
 On iOS the Photos app shows capture data and location in its info view. macOS Finder reveals part of it under "Get Info", Windows shows details in the file properties. These views are incomplete, though — they show the common fields, not vendor-specific extensions and rarely the XMP block.
 
 That is where [Spurlos](/en/) starts: the app lists every field it finds, shows the capture location on a map instead of as a pair of numbers, and explains next to each finding why it may matter. This analysis is free and unlimited for [every supported format](/en/supported-formats/) — including files you never intend to clean.
+
+If you do not want to install anything, use the [EXIF viewer](/en/exif-viewer/): choose a photo and see every field right in your browser, without an upload.
 
 ## Removing it without damaging the file
 

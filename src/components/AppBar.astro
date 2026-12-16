@@ -1,0 +1,120 @@
+---
+// App-Leiste am unteren Rand, nur auf iPhone/iPad. Ergaenzt das native Smart App
+// Banner (Meta-Tag in BaseLayout), das ausschliesslich Safari anzeigt:
+//   - Safari: erst nach 30 % Scrolltiefe, damit nicht zwei Hinweise auf einmal
+//     auf dem Bildschirm stehen.
+//   - Chrome, Firefox, Google-App, In-App-Browser: sofort, dort gibt es sonst
+//     keinen Hinweis auf die App.
+// Auf Android und Desktop bleibt sie unsichtbar, die App gibt es nur fuer iOS.
+import type { Lang } from '../i18n/ui';
+import { appStoreUrl } from '../config/appStore';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  de: { text: 'Fotos prüfen und bereinigen', button: 'Laden', close: 'Hinweis schließen' },
+  en: { text: 'Check and clean your photos', button: 'Get', close: 'Close' },
+}[lang];
+---
+
+<aside class="app-bar" data-app-bar aria-label="Spurlos App" hidden>
+  <img src="/favicon.svg" alt="" width="40" height="40" />
+  <span class="app-bar-text"><strong>Spurlos</strong>{c.text}</span>
+  <a class="btn btn-primary app-bar-btn" href={appStoreUrl('bar', lang)} rel="noopener">{c.button}</a>
+  <button type="button" data-app-bar-close aria-label={c.close}>×</button>
+</aside>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-app-bar]');
+  const KEY = 'spurlos-app-bar-closed';
+  let closed = false;
+  try {
+    closed = sessionStorage.getItem(KEY) === '1';
+  } catch {}
+
+  if (bar && !closed && document.documentElement.dataset.platform === 'ios') {
+    const ua = navigator.userAgent;
+    // Nur echtes Safari traegt Version/ UND Safari/ und keinen Fremd-Kenner.
+    const safari =
+      /Version\/[\d.]+.*Safari\//.test(ua) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo|Instagram|FBA[NV]|Line\//.test(ua);
+
+    const show = (on: boolean) => {
+      bar.hidden = !on;
+      // Platz unter dem Footer, damit die Leiste dort nichts verdeckt.
+      document.body.style.paddingBottom = on ? `${bar.offsetHeight}px` : '';
+    };
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (!safari || scrollY / Math.max(max, 1) > 0.3) {
+        show(true);
+        removeEventListener('scroll', update);
+      }
+    };
+    addEventListener('scroll', update, { passive: true });
+    if (!safari) update();
+
+    bar.querySelector('[data-app-bar-close]')!.addEventListener('click', () => {
+      removeEventListener('scroll', update);
+      show(false);
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  .app-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom)) 14px;
+    border-top: 1px solid var(--border);
+    background: rgba(13, 26, 22, 0.96);
+    backdrop-filter: blur(12px);
+  }
+  .app-bar[hidden] {
+    display: none;
+  }
+  .app-bar img {
+    flex-shrink: 0;
+    border-radius: 9px;
+  }
+  .app-bar-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .app-bar-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+  .app-bar-btn {
+    font-size: 0.9rem;
+    padding: 0.6em 1.2em;
+  }
+  .app-bar button {
+    width: 40px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  @media print {
+    .app-bar {
+      display: none;
+    }
+  }
+</style>

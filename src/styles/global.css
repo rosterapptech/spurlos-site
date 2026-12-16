@@ -213,3 +213,9 @@ section {
     transform: none;
   }
 }
+
+/* App-Buttons, die auf Android ins Leere fuehren (die App gibt es nur fuer iOS).
+   data-platform setzt das Inline-Skript in BaseLayout. */
+html[data-platform='android'] .ios-app {
+  display: none;
+}

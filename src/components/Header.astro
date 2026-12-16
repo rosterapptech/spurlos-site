@@ -2,7 +2,8 @@
 import Mark from './Mark.astro';
 import { t, type Lang } from '../i18n/ui';
 import { formatsPath } from '../i18n/formatsPath';
-import { app } from '../config/site';
+import { appStoreUrl } from '../config/appStore';
+import { exifPath } from '../i18n/exifPath';
 
 interface Props {
   lang?: Lang;
@@ -21,13 +22,14 @@ const base = lang === 'de' ? '' : `/${lang}`;
 
     <nav class="nav" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
       <a href={`${base}/#features`}>{tr('nav.features')}</a>
+      <a href={exifPath(lang)}>{tr('nav.exif')}</a>
       <a href={formatsPath(lang)}>{tr('nav.formats')}</a>
       <a href={`${base}/#pricing`}>{tr('nav.pricing')}</a>
       <a href={`${base}/blog/`}>{tr('nav.blog')}</a>
     </nav>
 
     {
-      <a href={app.appStoreUrl} class="btn btn-primary header-cta" rel="noopener">
+      <a href={appStoreUrl('nav', lang)} class="btn btn-primary header-cta" rel="noopener">
         {tr('nav.cta')}
       </a>
     }

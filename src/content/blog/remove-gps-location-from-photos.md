@@ -2,6 +2,7 @@
 title: 'Removing GPS location from photos — on iPhone, without quality loss'
 description: 'Photos store where they were taken, down to the meter. How to check whether your images carry coordinates, how to remove them, and why "Remove location" in the share sheet is not always enough.'
 pubDate: '2026-07-29'
+updatedDate: '2026-12-16'
 lang: 'en'
 translationKey: 'gps-aus-fotos-entfernen'
 tags: ['gps', 'photos', 'exif', 'how-to', 'privacy']
@@ -27,6 +28,8 @@ Not every image is affected: screenshots, images downloaded from the web and sho
 Before removing anything, take stock. In the Photos app on iPhone, swipe up on an image or tap the info button; if a map appears, coordinates are present. That view only shows the common fields, though — vendor-specific extensions and the XMP block written by an editing app do not appear there.
 
 [Spurlos](/en/) instead shows every field it finds: the position as a point on a map, next to it camera model, serial number, software and creator fields — with one sentence per finding on why it may matter. This analysis is free and unlimited.
+
+If you do not want to install anything, use the [EXIF viewer](/en/exif-viewer/): choose a photo and see every field right in your browser, without an upload. [Where was this photo taken?](/en/blog/find-location-of-photo/) covers the built-in tools on Android, Windows and Mac.
 
 ## What the built-in tools do — and do not
 

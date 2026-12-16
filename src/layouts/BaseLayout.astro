@@ -5,6 +5,8 @@ import type { Lang } from '../i18n/ui';
 import { withSlash } from '../i18n/url';
 import { HREFLANG, LANG_ORDER } from '../i18n/slugAlternates';
 import { app } from '../config/site';
+import { smartBannerContent } from '../config/appStore';
+import AppBar from '../components/AppBar.astro';
 
 interface Props {
   title: string;
@@ -98,6 +100,21 @@ const organizationSchema = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
+    {/* Nativer App-Hinweis in Safari auf iPhone/iPad. Nicht auf den Rechtsseiten:
+        die oeffnet auch die App selbst. */}
+    {!noindex && <meta name="apple-itunes-app" content={smartBannerContent(lang)} />}
+
+    <!-- Plattform fuer App-Hinweise. Android zuerst: die iPad-Regel (Mac mit
+         Touch) darf es nie treffen. -->
+    <script is:inline>
+      document.documentElement.dataset.platform = /Android/i.test(navigator.userAgent)
+        ? 'android'
+        : /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+          ? 'ios'
+          : 'desktop';
+    </script>
+
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
     <!-- Open Graph / Social -->
@@ -125,6 +142,7 @@ const organizationSchema = {
   </head>
   <body>
     <slot />
+    {!noindex && <AppBar lang={lang} />}
     <Analytics />
     <script>
       // Aktiviert Scroll-Reveal erst wenn JS laeuft → Content immer im DOM (SEO-sicher)

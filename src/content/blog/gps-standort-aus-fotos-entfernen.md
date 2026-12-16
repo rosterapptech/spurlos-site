@@ -2,6 +2,7 @@
 title: 'GPS-Standort aus Fotos entfernen – auf dem iPhone, ohne Qualitätsverlust'
 description: 'Fotos speichern den Aufnahmeort metergenau. Wie du prüfst, ob deine Bilder Koordinaten enthalten, wie du sie entfernst und warum „Ort entfernen" beim Teilen nicht immer reicht.'
 pubDate: '2026-07-29'
+updatedDate: '2026-12-16'
 lang: 'de'
 translationKey: 'gps-aus-fotos-entfernen'
 tags: ['gps', 'fotos', 'exif', 'anleitung', 'datenschutz']
@@ -27,6 +28,8 @@ Nicht jedes Bild ist betroffen: Screenshots, aus dem Netz geladene Bilder und Au
 Bevor du irgendetwas entfernst, lohnt sich die Bestandsaufnahme. In der Fotos-App auf dem iPhone wischst du bei einem Bild nach oben oder tippst auf das Info-Symbol; steht dort eine Karte, sind Koordinaten enthalten. Diese Ansicht zeigt allerdings nur die geläufigen Felder – herstellereigene Erweiterungen und der XMP-Block eines Bildbearbeitungsprogramms tauchen dort nicht auf.
 
 [Spurlos](/) zeigt stattdessen jedes gefundene Feld: die Position als Punkt auf einer Karte, daneben Kameramodell, Seriennummer, Software und Urheberangaben – und zu jedem Fund einen Satz dazu, warum er heikel sein kann. Diese Analyse ist kostenlos und unbegrenzt.
+
+Ohne Installation geht es mit dem [EXIF-Checker](/exif-daten-auslesen/): Foto auswählen, und du siehst alle Felder direkt im Browser, ohne Upload. Wo ein Bild entstanden ist, findest du auch mit den Bordmitteln von Android, Windows und Mac heraus, siehe [Wo wurde ein Foto aufgenommen?](/blog/foto-standort-herausfinden/).
 
 ## Was die Bordmittel leisten – und was nicht
 

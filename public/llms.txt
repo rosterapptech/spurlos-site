@@ -28,6 +28,11 @@
 - Dokumente: PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, Pages, Numbers, Keynote
 - Weitere Formate (RAW, Archive, Geodaten, E-Books u. a.) werden auf Dateisystem-Ebene bereinigt: Herkunfts-URL, Tags, Kommentare, erweiterte Attribute
 
+## EXIF-Checker im Browser
+- Zeigt EXIF-, GPS-, IPTC-, XMP-, C2PA- und KI-Angaben in JPG, PNG, WebP, HEIC, AVIF und TIFF
+- Speichert bei JPG, PNG und WebP eine bereinigte Kopie ohne Neukodierung
+- Läuft vollständig im Browser: kein Upload, kein Konto, funktioniert nach dem Laden auch offline
+
 ## Preise
 - Kostenlos: unbegrenzte Analyse aller Formate, Bereinigung von Fotos
 - Spurlos Pro: 4,99 € Einmalkauf, kein Abo – PDF/Office, Video/Audio, Stapelverarbeitung, selektives Entfernen einzelner Felder, Kurzbefehle
@@ -36,5 +41,7 @@
 - Startseite: https://spurlosapp.com/
 - English: https://spurlosapp.com/en/
 - Unterstützte Formate: https://spurlosapp.com/unterstuetzte-formate/
+- EXIF-Checker (kostenloses Browser-Tool): https://spurlosapp.com/exif-daten-auslesen/
+- EXIF viewer (free browser tool, English): https://spurlosapp.com/en/exif-viewer/
 - Blog: https://spurlosapp.com/blog/
 - App Store: https://apps.apple.com/app/id6800891073

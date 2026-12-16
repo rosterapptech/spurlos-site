@@ -1,0 +1,474 @@
+---
+// EXIF-Checker. Liest und bereinigt Fotos vollstaendig im Browser
+// (lib/metadata.ts). Regeln:
+//   - kein fetch mit Nutzerdaten, keine Analytics-Events, kein Storage
+//   - Werte aus Dateien landen nur per textContent im DOM, nie als HTML
+import type { Lang } from '../i18n/ui';
+import { exifToolCopy } from '../config/exifTool';
+import { appStoreUrl } from '../config/appStore';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = exifToolCopy[lang];
+---
+
+<div class="tool card" data-exif>
+  <script type="application/json" data-copy set:html={JSON.stringify(c).replaceAll('<', '\\u003c')} />
+
+  <div class="drop" data-drop>
+    <label class="btn btn-primary">
+      {c.choose}
+      <input type="file" data-file accept="image/*,.heic,.heif,.avif,.tif,.tiff" />
+    </label>
+    <p class="drop-text">{c.drop}</p>
+    <p class="dim">{c.formats}</p>
+    <button type="button" class="linkish" data-sample>{c.sample}</button>
+  </div>
+
+  <p class="status" role="status" data-status hidden></p>
+
+  <div class="result" data-result tabindex="-1" hidden>
+    <div class="head">
+      <img data-preview alt="" hidden />
+      <div>
+        <p class="verdict" data-verdict></p>
+        <p class="dim" data-file-info></p>
+      </div>
+    </div>
+    <div data-groups></div>
+    <div class="notice" data-readonly hidden>
+      <strong data-readonly-title></strong>
+      <p data-readonly-text></p>
+      <a class="btn btn-primary ios-app" href={appStoreUrl('exif', lang, 'f')} target="_blank" rel="noopener">{c.appButton}</a>
+      <p class="dim not-ios">{c.appNote}</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" data-clean>{c.clean}</button>
+      <button type="button" class="btn btn-ghost" data-again>{c.another}</button>
+    </div>
+    <div class="done" data-done role="status" hidden>
+      <strong>✓ {c.cleaned}</strong>
+      <p>{c.cleanedText}</p>
+    </div>
+    <div class="notice" data-hint hidden>
+      <strong>{c.hintTitle}</strong>
+      <p>{c.hintText}</p>
+      <a class="btn btn-primary ios-app" href={appStoreUrl('exif', lang, 'x')} target="_blank" rel="noopener">{c.appButton}</a>
+      <p class="dim not-ios">{c.appNote}</p>
+    </div>
+  </div>
+
+  <p class="local">{c.local}</p>
+</div>
+
+<script>
+  import { analyze, canClean, clean, type Field, type Group } from '../lib/metadata';
+  import type { ExifToolCopy } from '../config/exifTool';
+
+  const ORDER: Group[] = ['location', 'identity', 'ai', 'device', 'time', 'edit', 'camera', 'other'];
+  const MAX_SIZE = 100 * 1024 * 1024;
+
+  const root = document.querySelector<HTMLElement>('[data-exif]')!;
+  const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+  const c: ExifToolCopy = JSON.parse($('copy').textContent!);
+
+  const drop = $('drop');
+  const input = $<HTMLInputElement>('file');
+  const status = $('status');
+  const result = $('result');
+  const preview = $<HTMLImageElement>('preview');
+
+  let cleaned: File | null = null;
+  // Zaehlt die Durchlaeufe: ein langsamer alter darf einen neuen nicht ueberschreiben.
+  let run = 0;
+
+  function el(tag: string, className = '', text = '') {
+    const e = document.createElement(tag);
+    e.className = className;
+    e.textContent = text;
+    return e;
+  }
+
+  function reset() {
+    run++;
+    cleaned = null;
+    if (preview.src) URL.revokeObjectURL(preview.src);
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    input.value = '';
+    result.hidden = true;
+    status.hidden = true;
+    drop.hidden = false;
+  }
+
+  function say(message: string, isError = false) {
+    status.textContent = message;
+    status.classList.toggle('error', isError);
+    status.hidden = false;
+  }
+
+  function showNotice(title: string, text: string) {
+    $('readonly-title').textContent = title;
+    $('readonly-text').textContent = text;
+    $('readonly').hidden = false;
+  }
+
+  function renderGroups(fields: Field[], gps?: { lat: number; lon: number }) {
+    const wrap = $('groups');
+    wrap.replaceChildren();
+    for (const group of ORDER) {
+      const rows = fields.filter((f) => f.group === group);
+      if (!rows.length) continue;
+      const alert = group === 'location' || group === 'identity';
+      const section = el('section', alert ? 'group alert' : 'group');
+      section.append(el('h3', '', c.groups[group]));
+      const dl = el('dl');
+      for (const f of rows) {
+        const row = el('div');
+        row.append(el('dt', '', c.labels[f.key] ?? f.key), el('dd', '', f.value.replace(/^(\d{4}):(\d\d):(\d\d)/, '$1-$2-$3')));
+        dl.append(row);
+      }
+      section.append(dl);
+      if (group === 'location' && gps) {
+        const p = el('p', 'map');
+        const a = el('a', '', c.map) as HTMLAnchorElement;
+        a.href = `https://www.openstreetmap.org/?mlat=${gps.lat.toFixed(5)}&mlon=${gps.lon.toFixed(5)}#map=16/${gps.lat.toFixed(5)}/${gps.lon.toFixed(5)}`;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        p.append(a, ` (${c.mapNote})`);
+        section.append(p);
+      }
+      wrap.append(section);
+    }
+  }
+
+  async function open(file: File) {
+    reset();
+    const me = run;
+    if (file.size > MAX_SIZE) return say(c.tooBig, true);
+    say(c.reading);
+
+    let bytes: Uint8Array<ArrayBuffer>;
+    let report: Awaited<ReturnType<typeof analyze>>;
+    try {
+      bytes = new Uint8Array(await file.arrayBuffer());
+      report = await analyze(bytes);
+    } catch {
+      if (me === run) say(c.broken, true);
+      return;
+    }
+    if (me !== run) return;
+
+    status.hidden = true;
+    drop.hidden = true;
+    for (const name of ['readonly', 'done', 'hint', 'clean']) $(name).hidden = true;
+    const verdict = $('verdict');
+    const info = $('file-info');
+    const mb = file.size >= 1e6;
+    const size = `${(file.size / (mb ? 1e6 : 1e3)).toLocaleString(document.documentElement.lang, { maximumFractionDigits: mb ? 1 : 0 })} ${mb ? 'MB' : 'KB'}`;
+    verdict.className = 'verdict';
+
+    if (!report) {
+      verdict.textContent = c.otherTitle;
+      info.textContent = file.name;
+      $('groups').replaceChildren();
+      showNotice('', c.otherText);
+    } else {
+      const { fields, format, gps } = report;
+      const has = (g: Group) => fields.some((f) => f.group === g);
+      const risky = has('location') || has('identity');
+      verdict.textContent = !fields.length
+        ? c.none
+        : has('location')
+          ? c.verdictGps
+          : has('identity')
+            ? c.verdictIdentity
+            : has('ai')
+              ? c.verdictAi
+              : c.verdictOther;
+      verdict.classList.toggle('alert', risky);
+      verdict.classList.toggle('ok', !fields.length);
+      const count = fields.length === 1 ? c.foundOne : c.found.replace('{n}', String(fields.length));
+      info.textContent = fields.length ? `${file.name} · ${format} · ${size} · ${count}` : `${file.name} · ${format} · ${size}. ${c.noneText}`;
+      renderGroups(fields, gps);
+
+      preview.onload = () => (preview.hidden = false);
+      preview.src = URL.createObjectURL(file);
+
+      if (fields.length && !canClean(format)) {
+        showNotice(c.readOnlyTitle.replace('{format}', format), c.readOnlyText);
+      } else if (fields.length) {
+        // Schon jetzt bereinigen und gegenpruefen: beim Klick muss die Datei
+        // fertig sein, sonst verweigert iOS das Teilen-Menue.
+        try {
+          const out = clean(bytes, report);
+          const check = await analyze(out);
+          if (me !== run) return;
+          if (!check || check.fields.length) throw new Error('rest');
+          const type = `image/${format.toLowerCase()}`;
+          cleaned = new File([out], `${c.filename}.${format === 'JPEG' ? 'jpg' : format.toLowerCase()}`, { type });
+          $('clean').hidden = false;
+        } catch {
+          if (me !== run) return;
+          say(c.failed, true);
+        }
+      }
+    }
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  async function save() {
+    if (!cleaned) return;
+    const ios = document.documentElement.dataset.platform === 'ios';
+    if (ios && navigator.canShare?.({ files: [cleaned] })) {
+      // Auf dem iPhone fuehrt nur das Teilen-Menue zu "Bild sichern".
+      try {
+        await navigator.share({ files: [cleaned] });
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return;
+        download(cleaned);
+      }
+    } else download(cleaned);
+    $('done').hidden = false;
+    $('hint').hidden = false;
+  }
+
+  function download(file: File) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+  }
+
+  input.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (file) open(file);
+  });
+  $('again').addEventListener('click', () => {
+    reset();
+    input.focus();
+  });
+  $('clean').addEventListener('click', save);
+  $('sample').addEventListener('click', async () => {
+    try {
+      const res = await fetch('/beispielfoto.jpg');
+      if (!res.ok) throw new Error();
+      open(new File([await res.blob()], 'beispielfoto.jpg', { type: 'image/jpeg' }));
+    } catch {
+      say(c.broken, true);
+    }
+  });
+
+  root.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    root.classList.add('over');
+  });
+  root.addEventListener('dragleave', (e) => {
+    if (!root.contains(e.relatedTarget as Node)) root.classList.remove('over');
+  });
+  root.addEventListener('drop', (e) => {
+    e.preventDefault();
+    root.classList.remove('over');
+    const file = e.dataTransfer?.files[0];
+    if (file) open(file);
+  });
+</script>
+
+<style>
+  .tool {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: clamp(16px, 3vw, 28px);
+    scroll-margin-top: 84px;
+  }
+  .tool :global([hidden]) {
+    display: none !important;
+  }
+  .tool p {
+    margin: 0;
+  }
+  .dim {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  .drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(36px, 7vw, 64px) 20px;
+    border: 1.5px dashed var(--mint-deep);
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+  .over .drop {
+    border-color: var(--mint);
+    background: var(--surface-2);
+  }
+  .drop label {
+    position: relative;
+  }
+  .drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .drop input::file-selector-button {
+    cursor: pointer;
+  }
+  .drop label:focus-within {
+    outline: 2px solid var(--mint-pale);
+    outline-offset: 3px;
+  }
+  .drop-text {
+    font-size: 1rem;
+  }
+  @media (hover: none) {
+    .drop-text {
+      display: none;
+    }
+  }
+  .linkish {
+    margin-top: 8px;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: var(--mint-pale);
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .status {
+    padding: 14px 4px 0;
+    color: var(--text-muted);
+  }
+  .status.error {
+    color: var(--alert);
+  }
+  .local {
+    padding-top: 16px;
+    color: var(--mint-pale);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .result:focus {
+    outline: none;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 8px;
+  }
+  .head img {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+  .verdict {
+    margin-bottom: 6px !important;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .verdict.alert {
+    color: var(--alert);
+  }
+  .verdict.ok {
+    color: var(--mint);
+  }
+
+  /* Die Feldliste baut das Skript auf, deshalb :global */
+  .result :global(.group) {
+    padding-block: 20px 0;
+  }
+  .result :global(.group h3) {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+  }
+  .result :global(dl) {
+    margin: 0;
+  }
+  .result :global(dl > div) {
+    display: grid;
+    grid-template-columns: minmax(110px, 2fr) 3fr;
+    gap: 16px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .result :global(dt) {
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  .result :global(dd) {
+    max-height: 12em;
+    margin: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .result :global(.alert dd) {
+    color: var(--alert);
+  }
+  .result :global(.map) {
+    padding-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+  }
+  .done,
+  .notice {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+  .done {
+    border: 1px solid var(--mint-deep);
+  }
+  .done strong {
+    color: var(--mint);
+  }
+  .done p,
+  .notice p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+  .notice .btn {
+    margin-top: 14px;
+    font-size: 0.92rem;
+  }
+  .notice .not-ios {
+    margin-top: 10px;
+  }
+  :global(html[data-platform='ios']) .not-ios {
+    display: none;
+  }
+  @media (max-width: 520px) {
+    .actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

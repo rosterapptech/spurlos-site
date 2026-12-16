@@ -114,6 +114,7 @@ function slugPageAlternates(slugs) {
 const PAGE_ALTERNATES = new Map([
   ...buildBlogAlternatesMap(),
   ...slugPageAlternates(readSlugMap('./src/i18n/formatsPath.ts', 'FORMATS_SLUG')),
+  ...slugPageAlternates(readSlugMap('./src/i18n/exifPath.ts', 'EXIF_SLUG')),
 ]);
 
 // lastmod pro Pfad aus dem Blog-Frontmatter (updatedDate vor pubDate).

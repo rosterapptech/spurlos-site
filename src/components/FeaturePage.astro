@@ -7,6 +7,7 @@ import { featureData, featureIcons, featureSlugs, type FeatureSlug } from '../co
 import { featureBreadcrumb } from '../i18n/breadcrumbs';
 import { formatsPath } from '../i18n/formatsPath';
 import { app } from '../config/site';
+import { appStoreUrl } from '../config/appStore';
 
 interface Props {
   lang: Lang;
@@ -84,7 +85,7 @@ const schema = {
       </div>
     </section>
 
-    <a href={app.appStoreUrl} class="btn btn-primary cta" rel="noopener">
+    <a href={appStoreUrl('feat', lang)} class="btn btn-primary cta" rel="noopener">
       {t(lang)('nav.cta')}
     </a>
   </main>

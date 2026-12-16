@@ -9,6 +9,7 @@ export const ui = {
   de: {
     'nav.features': 'Funktionen',
     'nav.formats': 'Formate',
+    'nav.exif': 'EXIF-Checker',
     'nav.pricing': 'Preis',
     'nav.blog': 'Blog',
     'nav.cta': 'Im App Store laden',
@@ -36,6 +37,7 @@ export const ui = {
   en: {
     'nav.features': 'Features',
     'nav.formats': 'Formats',
+    'nav.exif': 'EXIF viewer',
     'nav.pricing': 'Pricing',
     'nav.blog': 'Blog',
     'nav.cta': 'Download on the App Store',

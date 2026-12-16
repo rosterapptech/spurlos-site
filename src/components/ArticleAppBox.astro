@@ -1,0 +1,83 @@
+---
+// Box in der Artikelmitte: App auf dem iPhone, EXIF-Checker fuer alle anderen.
+// Steht im HTML hinter dem Text und wird per JS vor die mittlere H2 gesetzt;
+// ohne JS bleibt sie unsichtbar (der CTA am Artikelende ist dann trotzdem da).
+import type { Lang } from '../i18n/ui';
+import { appStoreUrl } from '../config/appStore';
+import { exifPath } from '../i18n/exifPath';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = {
+  de: {
+    title: 'Was steckt in deinem Foto?',
+    text: 'Spurlos zeigt dir jedes Metadaten-Feld und entfernt es aus Fotos kostenlos, ohne Upload und ohne Konto.',
+    app: 'App kostenlos laden',
+    tool: 'Foto im Browser prüfen',
+  },
+  en: {
+    title: 'What is hiding in your photo?',
+    text: 'Spurlos shows you every metadata field and removes it from photos for free. No upload, no account.',
+    app: 'Get the free app',
+    tool: 'Check a photo in your browser',
+  },
+}[lang];
+---
+
+<aside class="app-box" data-app-box hidden>
+  <p class="title">{c.title}</p>
+  <p>{c.text}</p>
+  <div class="actions">
+    <a class="btn btn-primary ios-app" href={appStoreUrl('blog', lang, 'm')} rel="noopener">{c.app}</a>
+    <a class="btn btn-ghost" href={exifPath(lang)}>{c.tool}</a>
+  </div>
+</aside>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-app-box]');
+  const h2s = document.querySelectorAll('.article .body > h2');
+  if (box && h2s.length >= 3) {
+    h2s[Math.floor(h2s.length / 2)].before(box);
+    box.hidden = false;
+  }
+</script>
+
+<style>
+  .app-box {
+    margin: 2.4em 0;
+    padding: 24px;
+    border: 1px solid var(--mint-deep);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .app-box p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .app-box .title {
+    margin-bottom: 6px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .actions .btn {
+    font-size: 0.92rem;
+    padding: 0.75em 1.25em;
+  }
+  @media (max-width: 520px) {
+    .actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

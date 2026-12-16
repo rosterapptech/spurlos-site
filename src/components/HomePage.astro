@@ -9,6 +9,8 @@ import { homeCopy } from '../config/home';
 import { featureData, featureIcons, featureSlugs } from '../config/features';
 import { deepCategories } from '../config/formats';
 import { formatsPath } from '../i18n/formatsPath';
+import { exifPath } from '../i18n/exifPath';
+import { appStoreUrl } from '../config/appStore';
 import { app } from '../config/site';
 
 // Eine Startseite fuer alle Sprachen: Struktur hier, Text in config/home.ts.
@@ -84,7 +86,7 @@ const schema = {
           <h1>{c.hero.headline}<br /><span class="accent">{c.hero.headlineAccent}</span></h1>
           <p class="lede">{c.hero.lede}</p>
           <div class="hero-cta">
-            <a href={app.appStoreUrl} class="btn btn-primary" rel="noopener">
+            <a href={appStoreUrl('home', lang)} class="btn btn-primary" rel="noopener">
               {c.hero.cta}
             </a>
             <a href={`${base}/#features`} class="btn btn-ghost">{c.hero.ctaSecondary}</a>
@@ -102,6 +104,19 @@ const schema = {
         {c.trust.map((item) => <span>{item}</span>)}
       </div>
     </div>
+
+    <!-- EXIF-CHECKER -->
+    <section class="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div>
+            <h2>{c.tool.headline}</h2>
+            <p>{c.tool.text}</p>
+          </div>
+          <a href={exifPath(lang)} class="btn btn-ghost">{c.tool.link}</a>
+        </div>
+      </div>
+    </section>
 
     <!-- FEATURES -->
     <section id="features">
@@ -226,7 +241,7 @@ const schema = {
     <section class="closing">
       <div class="container closing-inner">
         <h2>{c.closing.headline}</h2>
-        <a href={app.appStoreUrl} class="btn btn-primary" rel="noopener">
+        <a href={appStoreUrl('home', lang)} class="btn btn-primary" rel="noopener">
           {c.hero.cta}
         </a>
       </div>
@@ -237,6 +252,29 @@ const schema = {
 </BaseLayout>
 
 <style>
+  .tool {
+    padding-bottom: 0;
+  }
+  .tool-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    border-color: var(--mint-deep);
+  }
+  .tool-card > div {
+    flex: 1 1 320px;
+  }
+  .tool-card h2 {
+    font-size: 1.5rem;
+  }
+  .tool-card p {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--text-muted);
+  }
+
   .hero {
     padding-top: clamp(48px, 7vw, 88px);
     padding-bottom: clamp(48px, 7vw, 88px);

@@ -1,6 +1,7 @@
 import { t, type Lang } from './ui';
 import { withSlash } from './url';
 import { formatsPath } from './formatsPath';
+import { exifPath } from './exifPath';
 
 const homeUrl = (lang: Lang) => (lang === 'de' ? '/' : `/${lang}/`);
 const blogUrl = (lang: Lang) => withSlash(lang === 'de' ? '/blog' : `/${lang}/blog`);
@@ -45,5 +46,13 @@ export function formatsBreadcrumb(lang: Lang, name: string, site: URL) {
   return list(site, [
     { name: 'Spurlos', path: homeUrl(lang) },
     { name, path: withSlash(formatsPath(lang)) },
+  ]);
+}
+
+/** BreadcrumbList-Node (ohne @context, fuer Einbettung in @graph). */
+export function exifBreadcrumb(lang: Lang, name: string, site: URL) {
+  return list(site, [
+    { name: 'Spurlos', path: homeUrl(lang) },
+    { name, path: exifPath(lang) },
   ]);
 }

@@ -1,6 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import type { Lang } from './i18n/ui';
 import { FORMATS_SLUG } from './i18n/formatsPath';
+import { EXIF_SLUG } from './i18n/exifPath';
 
 const SUPPORTED: Lang[] = ['de', 'en'];
 const DEFAULT: Lang = 'de'; // Fallback fuer nicht unterstuetzte Sprachen
@@ -36,12 +37,12 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // unnoetig Request-Header liest.
   if (pathname.match(/^\/features\/.+/)) return next();
 
-  // Die Formate-Seite hat pro Sprache einen eigenen Slug (wie der Blog) →
+  // Formate-Seite und EXIF-Checker haben pro Sprache einen eigenen Slug (wie der Blog) →
   // niemals umleiten, sonst landet ein EN-Browser auf
   // /en/unterstuetzte-formate/ (falscher Slug, 404) statt /en/supported-formats/.
   // (trailingSlash: 'always' → der Pfad kommt normalerweise mit Slash an, die
   // slashlose Variante wird davor schon per 308 umgeleitet.)
-  if (pathname.replace(/\/$/, '') === `/${FORMATS_SLUG.de}`) return next();
+  if ([FORMATS_SLUG.de, EXIF_SLUG.de].includes(pathname.replaceAll('/', ''))) return next();
 
   // Hinweis zum Build-Log: Astro warnt hier ("Astro.request.headers was used
   // when rendering the route ..."), weil die Startseite und die Rechtsseiten

@@ -2,6 +2,7 @@
 title: 'Was sind Metadaten? EXIF, IPTC und XMP verständlich erklärt'
 description: 'Metadaten sind die unsichtbare Beschriftung deiner Dateien: Aufnahmeort, Kameramodell, Autorenname. Was genau drinsteht, wer es auslesen kann – und wann es gefährlich wird.'
 pubDate: '2026-07-22'
+updatedDate: '2026-12-16'
 lang: 'de'
 translationKey: 'was-sind-metadaten'
 tags: ['metadaten', 'exif', 'grundlagen', 'datenschutz']
@@ -57,6 +58,8 @@ Beim Hochladen in große soziale Netzwerke wird ein Teil dieser Angaben entfernt
 Unter iOS zeigt die Fotos-App in der Info-Ansicht Aufnahmedaten und Ort. Der Finder unter macOS blendet unter „Informationen" einen Teil ein, Windows zeigt Details in den Dateieigenschaften. Diese Ansichten sind allerdings unvollständig – sie zeigen die geläufigen Felder, nicht die herstellereigenen Erweiterungen und selten den XMP-Block.
 
 Genau dort setzt [Spurlos](/) an: Die App listet jedes gefundene Feld auf, zeigt den Aufnahmeort auf einer Karte statt als Zahlenpaar und erklärt neben jedem Fund, warum er heikel sein kann. Diese Analyse ist kostenlos und für [alle unterstützten Formate](/unterstuetzte-formate/) unbegrenzt möglich – auch für Dateien, die du gar nicht bereinigen willst.
+
+Ohne Installation geht es mit dem [EXIF-Checker](/exif-daten-auslesen/): Foto auswählen, und du siehst alle Felder direkt im Browser, ohne Upload.
 
 ## Entfernen, ohne die Datei zu beschädigen
 

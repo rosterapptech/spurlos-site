@@ -2,6 +2,7 @@
 title: 'Online metadata remover or app? What really happens when you upload'
 description: 'To get rid of one GPS field you hand over the entire file to a stranger’s server. Why that is backwards for this particular task — and how to recognise a tool worth using.'
 pubDate: '2026-08-05'
+updatedDate: '2026-12-16'
 lang: 'en'
 translationKey: 'online-tools-vs-app'
 tags: ['privacy', 'basics', 'metadata', 'comparison']
@@ -74,6 +75,12 @@ Five questions that apply to any tool, online or local:
 Spurlos answers the first question constructively: the app contains **no networking code at all**. It is technically unable to send files — there is no server, no account, no tracking. Your file stays where it already is.
 
 The rest follows from that: the [analysis](/en/features/analysis/) shows every field it finds, the GPS position on a map, and explains each finding in one sentence — free and unlimited for every [supported format](/en/supported-formats/). Cleaning happens [without re-encoding](/en/features/lossless-cleaning/), the original stays put, you get a copy. And the [self-verification](/en/features/self-check/) reads the cleaned file back in full afterwards: success only counts when no field can be found anymore.
+
+## The exception: browser tools without an upload
+
+Not every website needs your file on a server. Modern browsers can read and edit photos right on your device. The site then only delivers the program, and the file stays with you.
+
+From the outside, both kinds look the same. Here is how to tell them apart: load the page, turn off your internet connection and only then choose a file. If it still works, there is no upload. Our [EXIF viewer](/en/exif-viewer/) works this way. It shows the metadata of a photo and saves a clean copy of JPG, PNG and WebP files. For HEIC files, videos and documents you still need the app.
 
 ## When an online tool is still fine
 

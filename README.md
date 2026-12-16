@@ -21,6 +21,7 @@ npm run preview  # gebauten Stand lokal ansehen
 | Phase       | Script                        | Prüft |
 | ----------- | ----------------------------- | ----- |
 | `prebuild`  | `check-blog-links.mjs`        | Sprachpräfix und Trailing Slash in Markdown-Links |
+| `prebuild`  | `test-metadata.mjs`           | EXIF-Checker: liest alle Felder, bereinigt restlos, Pixel bleiben gleich |
 | `postbuild` | `stamp-sitemap-lastmod.mjs`   | `lastmod` im `sitemap-index.xml` auf das Commit-Datum |
 | `postbuild` | `check-internal-links.mjs`    | jeder interne Link im HTML: Slash-Form, Ziel existiert, richtiges Sprachpräfix |
 | `postbuild` | `check-hreflang.mjs`          | hreflang: keine 404-Ziele, Selbstreferenz, Reziprozität, Sitemap = HTML |
@@ -35,6 +36,9 @@ src/config/site.ts       Kontaktdaten, App-Store-URL, Stand-Datum, Website-Merkm
 src/config/home.ts       kompletter Text der Startseite (de + en)
 src/config/features.ts   Funktionsbeschreibungen (de + en) + Icons
 src/config/formats.ts    Formatliste (202 Dateitypen), gespiegelt aus der App
+src/config/appStore.ts   App-Store-Links mit Kampagnen-Kürzel pro Platzierung
+src/config/exifTool.ts   alle Texte des EXIF-Checkers (de + en)
+src/lib/metadata.ts      Metadaten lesen und entfernen, ohne Abhängigkeiten
 src/i18n/ui.ts           Navigation, Footer, Blog-Strings
 src/i18n/formatsPath.ts  übersetzte Slugs der Formate-Seite
 src/i18n/slugAlternates.ts  HREFLANG-Map + Alternates für übersetzte Slugs
@@ -75,6 +79,19 @@ hier nachziehen.
 
 **Rechtsseiten sind `noindex` und stehen nicht in der Sitemap.** Beides zugleich
 wäre ein widersprüchliches Signal.
+
+**Der EXIF-Checker sendet nichts.** Kein Upload, keine Analytics-Events, kein
+Speichern. Die Seite wirbt damit, dass man es im Flugmodus nachprüfen kann.
+
+**App-Hinweise auf dem iPhone.** Safari zeigt das native Smart App Banner
+(Meta-Tag in `BaseLayout`), alle anderen iOS-Browser die eigene Leiste
+(`AppBar.astro`). Apple listet eine Kampagne erst ab fünf Erst-Downloads, darum
+ein Kürzel pro Platzierung und nicht pro Artikel. Schema: `config/appStore.ts`.
+
+**Was laut Search Console bei `roster-site` wirkt (Stand Dezember 2026).** Tools
+holen die Klicks (Generator: 14 % CTR, 27 % aller Klicks), reine Begriffsartikel
+landen trotz Seite 1 bei rund 0 %. Neue Themen deshalb an einer konkreten Aufgabe
+ausrichten und mit einem Tool verbinden, wenige auf einmal veröffentlichen.
 
 **Vor neuen Blog-Themen:** Bestand auf Slug- und Keyword-Überschneidung prüfen
 (`ls src/content/blog/`, `grep translationKey`). Ein bestehender Artikel wird

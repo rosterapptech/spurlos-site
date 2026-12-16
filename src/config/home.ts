@@ -18,6 +18,7 @@ export interface HomeCopy {
     cta: string;
   };
   trust: string[];
+  tool: { headline: string; text: string; link: string };
   features: { eyebrow: string; headline: string; lede: string; more: string };
   how: {
     eyebrow: string;
@@ -67,6 +68,11 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       cta: 'Im App Store laden',
     },
     trust: ['Kein Netzwerkcode', 'Kein Konto', 'Kein Tracking', 'Kein Abo'],
+    tool: {
+      headline: 'Erst mal ein Foto testen?',
+      text: 'Der EXIF-Checker zeigt dir direkt im Browser, was in einem Foto steckt, und entfernt es. Das Bild wird dabei nicht hochgeladen.',
+      link: 'Foto im Browser prüfen',
+    },
     features: {
       eyebrow: 'Was Spurlos macht',
       headline: 'Erst zeigen, dann entfernen.',
@@ -183,6 +189,11 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       cta: 'Download on the App Store',
     },
     trust: ['No networking code', 'No account', 'No tracking', 'No subscription'],
+    tool: {
+      headline: 'Want to try a photo first?',
+      text: 'The EXIF viewer shows you what a photo contains right in your browser, and removes it. Your image is never uploaded.',
+      link: 'Check a photo in your browser',
+    },
     features: {
       eyebrow: 'What Spurlos does',
       headline: 'Show first, then remove.',

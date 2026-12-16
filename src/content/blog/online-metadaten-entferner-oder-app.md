@@ -2,6 +2,7 @@
 title: 'Online-Metadaten-Entferner oder App? Was beim Hochladen wirklich passiert'
 description: 'Um ein GPS-Feld loszuwerden, lädst du die komplette Datei auf einen fremden Server. Warum das bei diesem Thema besonders schief liegt – und woran du ein brauchbares Werkzeug erkennst.'
 pubDate: '2026-08-05'
+updatedDate: '2026-12-16'
 lang: 'de'
 translationKey: 'online-tools-vs-app'
 tags: ['datenschutz', 'grundlagen', 'metadaten', 'vergleich']
@@ -74,6 +75,12 @@ Fünf Fragen, die sich auf jedes Tool anwenden lassen – online wie lokal:
 Spurlos beantwortet die erste Frage konstruktiv: Die App enthält **keinerlei Netzwerkcode**. Sie kann Dateien technisch nicht senden – es gibt keinen Server, kein Konto, kein Tracking. Deine Datei bleibt dort, wo sie schon ist.
 
 Der Rest folgt daraus: Die [Analyse](/features/analysis/) zeigt jedes gefundene Feld, die GPS-Position auf einer Karte und erklärt jeden Fund in einem Satz – kostenlos und unbegrenzt für alle [unterstützten Formate](/unterstuetzte-formate/). Bereinigt wird [ohne Neukodierung](/features/lossless-cleaning/), das Original bleibt liegen, du bekommst eine Kopie. Und die [Selbstprüfung](/features/self-check/) liest die bereinigte Datei danach noch einmal vollständig ein: Erfolg gilt erst, wenn kein Feld mehr gefunden wird.
+
+## Die Ausnahme: Browser-Tools ohne Upload
+
+Nicht jede Webseite braucht deine Datei auf einem Server. Moderne Browser können Fotos direkt auf deinem Gerät lesen und bearbeiten. Die Webseite liefert dann nur das Programm, die Datei bleibt bei dir.
+
+Von außen sehen beide Varianten gleich aus. So findest du heraus, womit du es zu tun hast: Lade die Seite, schalte das Internet aus und wähle erst dann eine Datei. Funktioniert es trotzdem, findet kein Upload statt. Unser [EXIF-Checker](/exif-daten-auslesen/) arbeitet so. Er zeigt die Metadaten eines Fotos und speichert bei JPG, PNG und WebP eine bereinigte Kopie. Für HEIC-Dateien, Videos und Dokumente brauchst du weiterhin die App.
 
 ## Wann ein Online-Tool trotzdem reicht
 
