@@ -150,6 +150,13 @@ export default defineConfig({
   // Einstellung liefert Vercel beide Varianten mit 200 aus – Google crawlt dann
   // doppelt so viele URLs wie es Seiten gibt und halbiert das Crawl-Budget.
   trailingSlash: 'always',
+  // Die App-Store-Beschreibung nennt in allen Sprachen ausser Deutsch
+  // spurlosapp.com/privacy. Die /en/-Variante faengt die Sprachweiterleitung der
+  // Middleware ab. Nicht entfernen, solange der Link im Store steht.
+  redirects: {
+    '/privacy/': '/en/appinfo/datenschutzrichtlinie/',
+    '/en/privacy/': '/en/appinfo/datenschutzrichtlinie/',
+  },
   // edgeMiddleware: Middleware laeuft auch fuer prerenderte/statische Seiten
   // (sonst wuerde die Spracherkennung fuer die deutschen Hauptseiten nicht mehr
   // greifen, sobald diese statisch ausgeliefert werden).
