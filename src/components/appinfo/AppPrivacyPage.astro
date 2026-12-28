@@ -1,14 +1,15 @@
 ---
 import AppInfoLayout from '../../layouts/AppInfoLayout.astro';
 import type { Lang } from '../../i18n/ui';
-import { contact, legalUpdated } from '../../config/site';
+import { contact } from '../../config/site';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const de = lang === 'de';
-const stand = de ? legalUpdated.de : legalUpdated.en;
+// Eigenes Datum: legalUpdated gilt weiter für die Nutzungsbedingungen.
+const stand = de ? '28. Dezember 2026' : '28 December 2026';
 ---
 
 <AppInfoLayout
@@ -17,8 +18,8 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
   activeTab="privacy"
   title={de ? 'Datenschutzerklärung – Spurlos App' : 'Privacy policy – Spurlos app'}
   description={de
-    ? `Datenschutzerklärung der Spurlos iOS-App. Kein Netzwerkcode, kein Backend, kein Tracking. Stand: ${stand}.`
-    : `Privacy policy of the Spurlos iOS app. No networking code, no backend, no tracking. Last updated: ${stand}.`}
+    ? `Datenschutzerklärung der Spurlos iOS-App. Kein Netzwerkcode in der App, kein Tracking. Stand: ${stand}.`
+    : `Privacy policy of the Spurlos iOS app. No networking code in the app, no tracking. Last updated: ${stand}.`}
 >
   <h1>{de ? 'Datenschutzerklärung' : 'Privacy policy'}</h1>
   <p class="updated">{de ? `Stand: ${stand}` : `Last updated: ${stand}`}</p>
@@ -37,8 +38,8 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
     <p>
       {
         de
-          ? 'Spurlos enthält keinerlei Netzwerkcode. Die App kann technisch keine Daten senden oder empfangen: Es gibt keinen Spurlos-Server, kein Konto, kein Tracking, keine Analyse-SDKs und keine Werbung. Deine Dateien und die daraus ausgelesenen Metadaten verlassen dein Gerät nicht.'
-          : 'Spurlos contains no networking code at all. The app is technically unable to send or receive data: there is no Spurlos server, no account, no tracking, no analytics SDKs and no ads. Your files and the metadata read from them never leave your device.'
+          ? 'Spurlos enthält keinerlei Netzwerkcode. Die App kann technisch keine Daten senden oder empfangen: Es gibt keinen Server für deine Dateien, kein Konto, kein Tracking, keine Analyse-SDKs und keine Werbung. Deine Dateien und die daraus ausgelesenen Metadaten verlassen dein Gerät nicht. Unabhängig von der App meldet uns Apple Käufe und Erstattungen von Spurlos Pro (siehe 3.3).'
+          : 'Spurlos contains no networking code at all. The app is technically unable to send or receive data: there is no server for your files, no account, no tracking, no analytics SDKs and no ads. Your files and the metadata read from them never leave your device. Separately from the app, Apple notifies us of purchases and refunds of Spurlos Pro (see 3.3).'
       }
     </p>
   </div>
@@ -83,8 +84,8 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
       <strong>App Store / StoreKit:</strong>{' '}
       {
         de
-          ? 'Beim Kauf von Spurlos Pro verarbeitet Apple deine Apple-ID und Zahlungsdaten. Wir erhalten keine Zahlungsdaten, sondern nur die Information, ob ein Kauf vorliegt.'
-          : 'When you buy Spurlos Pro, Apple processes your Apple ID and payment details. We receive no payment data, only whether a purchase exists.'
+          ? 'Beim Kauf von Spurlos Pro verarbeitet Apple deine Apple-ID und Zahlungsdaten. Deine Apple-ID, deinen Namen und deine Zahlungsdaten erhalten wir nicht. Welche Kaufdaten wir erhalten, steht unter 3.3.'
+          : 'When you buy Spurlos Pro, Apple processes your Apple ID and payment details. We do not receive your Apple ID, name or payment details. Section 3.3 explains which purchase data we do receive.'
       }
     </li>
     <li>
@@ -105,7 +106,23 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
     </li>
   </ul>
 
-  <h3>{de ? '3.3 Nicht erhobene Daten' : '3.3 Data not collected'}</h3>
+  <h3>{de ? '3.3 Kaufmeldungen' : '3.3 Purchase notifications'}</h3>
+  <p>
+    {
+      de
+        ? 'Wenn du Spurlos Pro kaufst, eine Erstattung beantragst oder über sie entschieden wird, sendet Apple eine Meldung an unseren Server. Sie enthält Transaktionsnummern, Produkt, Preis, Währung, Land des App Stores, Zeitpunkte und bei Erstattungen Angaben wie den Grund. Name, E-Mail-Adresse, Apple-ID, Zahlungsdaten, deine Dateien und deren Metadaten sind nicht enthalten.'
+        : 'When you buy Spurlos Pro, request a refund or a refund is decided, Apple sends a notification to our server. It contains transaction numbers, product, price, currency, App Store country, dates and times and, for refunds, details such as the reason. It does not contain your name, email address, Apple ID, payment details, your files or their metadata.'
+    }
+  </p>
+  <p>
+    {
+      de
+        ? 'Unser Server prüft die Meldung, speichert sie mit den Transaktionsnummern in einer Datenbank und schickt eine Zusammenfassung als Nachricht über den Dienst Telegram an uns. Die Nachricht enthält App, Art des Ereignisses, Produkt, Preis und Land, aber keine Transaktionsnummern. Zweck ist, Käufe und Erstattungen zeitnah im Blick zu haben und auszuwerten. Rechtsgrundlage ist unser berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO).'
+        : 'Our server verifies the notification, stores it together with the transaction numbers in a database, and sends us a summary as a message via the Telegram service. The message contains the app, type of event, product, price and country, but no transaction numbers. The purpose is to keep a timely overview of purchases and refunds and to analyse them. The legal basis is our legitimate interest in doing so (Art. 6(1)(f) GDPR).'
+    }
+  </p>
+
+  <h3>{de ? '3.4 Nicht erhobene Daten' : '3.4 Data not collected'}</h3>
   <ul>
     <li>
       {
@@ -132,12 +149,28 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
     }
   </p>
 
+  <p>
+    {
+      de
+        ? 'Die gespeicherten Kaufmeldungen und die Telegram-Nachrichten dazu bewahren wir so lange auf, wie wir sie für die unter 3.3 genannten Zwecke benötigen. Eine feste Löschfrist gibt es nicht.'
+        : 'We keep the stored purchase notifications and the related Telegram messages for as long as we need them for the purposes stated in 3.3. There is no fixed deletion period.'
+    }
+  </p>
+
   <h2>{de ? '6. Weitergabe an Dritte' : '6. Disclosure to third parties'}</h2>
   <p>
     {
       de
-        ? 'Es findet keine Weitergabe statt und keine Übermittlung in Drittländer. Die Abwicklung des Kaufs über den App Store erfolgt eigenverantwortlich durch Apple als selbständig Verantwortlicher und unterliegt Apples Datenschutzerklärung.'
-        : 'There is no disclosure and no transfer to third countries. Purchases via the App Store are handled by Apple on its own responsibility as a separate controller, subject to Apple’s privacy policy.'
+        ? 'Deine Dateien und deren Metadaten geben wir nicht an Dritte weiter und übermitteln sie nicht in Drittländer. Die Abwicklung des Kaufs über den App Store erfolgt eigenverantwortlich durch Apple als selbständig Verantwortlicher und unterliegt Apples Datenschutzerklärung.'
+        : 'We do not disclose your files or their metadata to third parties or transfer them to third countries. Purchases via the App Store are handled by Apple on its own responsibility as a separate controller, subject to Apple’s privacy policy.'
+    }
+  </p>
+
+  <p>
+    {
+      de
+        ? 'Für die Kaufmeldungen (3.3) setzen wir zwei Empfänger ein: Cloudflare, Inc. (USA) betreibt unseren Server samt Datenbank und ist unter dem EU-US Data Privacy Framework zertifiziert. Telegram Messenger Inc. (Britische Jungferninseln) übermittelt und speichert die Nachrichten an uns. Für die Britischen Jungferninseln gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Nach eigenen Angaben speichert Telegram Daten von Nutzern, die sich aus dem EWR angemeldet haben, in Rechenzentren in den Niederlanden.'
+        : 'For purchase notifications (3.3) we use two recipients: Cloudflare, Inc. (USA) operates our server and its database and is certified under the EU-US Data Privacy Framework. Telegram Messenger Inc. (British Virgin Islands) transmits and stores the messages sent to us. There is no adequacy decision by the European Commission for the British Virgin Islands. According to Telegram, data of users who signed up from the EEA is stored in data centres in the Netherlands.'
     }
   </p>
 
@@ -145,8 +178,8 @@ const stand = de ? legalUpdated.de : legalUpdated.en;
   <p>
     {
       de
-        ? 'Dir stehen die Rechte aus Art. 15–22 DSGVO zu (Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch). Da alle Daten lokal liegen, kannst du diese Rechte unmittelbar in der App ausüben. Es besteht ein Beschwerderecht bei der zuständigen Landesdatenschutzbehörde (Art. 77 DSGVO).'
-        : 'You have the rights under Art. 15–22 GDPR (access, rectification, erasure, restriction, portability, objection). Since all data stays local, you can exercise these rights directly in the app. You may also lodge a complaint with the competent supervisory authority (Art. 77 GDPR).'
+        ? 'Dir stehen die Rechte aus Art. 15–22 DSGVO zu (Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch). Für die Daten auf deinem Gerät kannst du diese Rechte unmittelbar in der App ausüben. Wegen der Kaufmeldungen (3.3) wende dich bitte an uns; da wir deinen Namen nicht kennen, brauchen wir eventuell weitere Angaben, z. B. zum Kauf, um sie dir zuzuordnen. Widerspruchsrecht (Art. 21 DSGVO): Der Verarbeitung auf Grundlage berechtigter Interessen kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Es besteht ein Beschwerderecht bei der zuständigen Landesdatenschutzbehörde (Art. 77 DSGVO).'
+        : 'You have the rights under Art. 15–22 GDPR (access, rectification, erasure, restriction, portability, objection). For the data on your device, you can exercise these rights directly in the app. For purchase notifications (3.3), please contact us; as we do not know your name, we may need further details, e.g. about the purchase, to match them to you. Right to object (Art. 21 GDPR): you may object at any time, on grounds relating to your particular situation, to processing based on legitimate interests. You may also lodge a complaint with the competent supervisory authority (Art. 77 GDPR).'
     }
   </p>
 
