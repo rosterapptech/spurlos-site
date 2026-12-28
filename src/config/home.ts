@@ -142,7 +142,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: 'Werden meine Dateien irgendwohin hochgeladen?',
-        a: 'Nein. Spurlos enthält keinerlei Netzwerkcode – es gibt keine Server, keine Konten, kein Tracking und keine Werbung. Alles passiert auf deinem Gerät.',
+        a: 'Nein. Spurlos enthält keinerlei Netzwerkcode – es gibt keine Server für deine Dateien, keine Konten, kein Tracking und keine Werbung. Alles passiert auf deinem Gerät.',
       },
       {
         q: 'Leidet die Bildqualität beim Bereinigen?',
@@ -263,7 +263,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: 'Are my files uploaded anywhere?',
-        a: 'No. Spurlos contains no networking code at all — there are no servers, no accounts, no tracking and no ads. Everything happens on your device.',
+        a: 'No. Spurlos contains no networking code at all — there are no servers for your files, no accounts, no tracking and no ads. Everything happens on your device.',
       },
       {
         q: 'Does cleaning reduce image quality?',

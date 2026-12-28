@@ -4,12 +4,12 @@
 > entfernt: EXIF- und GPS-Daten aus Fotos, Geräte- und Softwareangaben aus
 > Videos und Audio, Autorennamen und interne Pfade aus PDF- und Office-
 > Dokumenten. Die App enthält keinerlei Netzwerkcode – alles passiert lokal auf
-> dem Gerät, ohne Server, Konto oder Tracking.
+> dem Gerät, ohne Server für deine Dateien, ohne Konto und ohne Tracking.
 
 ## Was Spurlos ist
 - Plattform: native iOS-App (iPhone), gebaut mit SwiftUI
 - Zielgruppe: alle, die Fotos oder Dokumente teilen, ohne Standort, Namen und Gerätedaten mitzuliefern – Journalismus, Verkaufsanzeigen, Bewerbungen, Dating, Behördenpost
-- Datenschutz: kein Netzwerkcode in der App, kein Backend, kein Konto, kein Tracking, keine Werbung
+- Datenschutz: kein Netzwerkcode in der App, kein Server für deine Dateien, kein Konto, kein Tracking, keine Werbung
 - Sprachen: Deutsch, Englisch
 - Anbieter: Slowcraft (Elias Wilkening)
 
