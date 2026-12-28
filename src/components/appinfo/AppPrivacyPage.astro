@@ -152,8 +152,8 @@ const stand = de ? '28. Dezember 2026' : '28 December 2026';
   <p>
     {
       de
-        ? 'Die gespeicherten Kaufmeldungen und die Telegram-Nachrichten dazu bewahren wir so lange auf, wie wir sie für die unter 3.3 genannten Zwecke benötigen. Eine feste Löschfrist gibt es nicht.'
-        : 'We keep the stored purchase notifications and the related Telegram messages for as long as we need them for the purposes stated in 3.3. There is no fixed deletion period.'
+        ? 'Aus den gespeicherten Kaufmeldungen entfernen wir Transaktionsnummern, genaue Uhrzeiten, Erstattungsgründe und Rohdaten automatisch, sobald die letzte Meldung zu einem Kauf mehr als 90 Tage zurückliegt. Für die Statistik bleiben nur App, Produkt, Preis, Land, Art und Tag des Ereignisses. In Sicherungen der Datenbank können die Daten danach noch bis zu 30 Tage enthalten sein. Die Telegram-Nachrichten bewahren wir so lange auf, wie wir sie für die unter 3.3 genannten Zwecke benötigen.'
+        : 'We automatically remove transaction numbers, exact times, refund reasons and raw data from the stored purchase notifications once the last notification about a purchase is more than 90 days in the past. Only the app, product, price, country, type and day of the event remain for statistics. Database backups may still contain the data for up to 30 days after that. We keep the Telegram messages for as long as we need them for the purposes stated in 3.3.'
     }
   </p>
 
